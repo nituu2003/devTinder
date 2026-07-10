@@ -3,15 +3,13 @@ const connectDB = require("./config/database.js");
 const app = express();
 const User = require("./models/user")
 
+// CREATE THE MIDDLEWARE 
+app.use(express.json());
+
 // creat a post api req of signup
 app.post("./signup", async (req,res)=>{
     //creat a new user model
-    const User = new User({
-        firstName: "Nitin",
-        lastName: "Singh",
-        emailId: "nitin@123",
-        password: "nitin@9690"
-    });
+   const user = new User(req.body);
 
     //save the user in the data base
     try{
@@ -23,6 +21,17 @@ app.post("./signup", async (req,res)=>{
         res.status("error" + err.message);
     }
 });
+
+app.get("/feed",async (req,res)=>{
+try {
+    const users = await User.find({});
+    res.send(users); 
+        
+ } catch(err){
+        res.status(400).send("user not found");SS
+
+    }
+})
 
 
 connectDB()
