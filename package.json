@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "express": "^5.2.1",
-    "mongoose": "^9.6.2",
+    "mongoose": "^8.18.1",
     "nodemon": "^3.1.14"
   }
 }
